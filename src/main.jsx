@@ -1,10 +1,26 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { copy, projects } from './content.js';
+import { copy, profiles, projects } from './content.js';
 import './design.css';
 
 const languageKey = 'portfolio-language';
 const themeKey = 'portfolio-theme';
+
+const icons = {
+  down: 'M12 4v15m-6-6 6 6 6-6',
+  up: 'M12 20V5m-6 6 6-6 6 6',
+  external: 'M6 18 18 6M8 6h10v10',
+  copy: 'M8 8h11v11H8zM5 16V5h11',
+};
+
+function Icon({ name }) {
+  return (
+    <svg className="control-icon" viewBox="0 0 24 24" width="20" height="20" fill="none"
+      stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={icons[name]} />
+    </svg>
+  );
+}
 
 function readPreference(key, options, fallback) {
   try {
@@ -126,8 +142,8 @@ function Project({ project, language, labels }) {
             {project.tech.map(tech => <li key={tech}><bdi lang="en">{tech}</bdi></li>)}
           </ul>
         </div>
-        <a className="project-link" href={project.liveUrl}>
-          {labels.openProject}<span aria-hidden="true">↗</span>
+        <a className="action action--secondary project-link" href={project.liveUrl}>
+          <span>{labels.openProject}</span><Icon name="external" />
         </a>
       </div>
       <details className="project-details" onToggle={event => setExpanded(event.currentTarget.open)}>
@@ -154,7 +170,9 @@ function Project({ project, language, labels }) {
               </details>
             )}
             <div className="project-actions">
-              <button type="button" onClick={copyLink}>{labels.copyLink}</button>
+              <button className="action action--secondary" type="button" onClick={copyLink}>
+                <Icon name="copy" /><span>{labels.copyLink}</span>
+              </button>
               <span role="status">{copyState && labels[copyState]}</span>
             </div>
           </div>
@@ -204,21 +222,30 @@ function App() {
       <header id="top" className="site-header">
         <div className="container header-content">
           <a className="brand" href="#top">
-            <img src="/favicon.svg" alt="" width="38" height="38" />
+            <img src="/favicon.svg" alt="" width="44" height="44" />
             <span>{labels.brand}</span>
           </a>
-          <nav className="header-tools" aria-label={labels.preferences}>
-            <a className="header-projects" href="#projects">{labels.projectsNav}</a>
-            <select className="language-control" aria-label={labels.languageLabel} value={language} onChange={changeLanguage}>
-              <option value="en" lang="en">English</option>
-              <option value="ar" lang="ar">العربية</option>
-            </select>
-            <select className="theme-control" aria-label={labels.appearance} value={theme} onChange={changeTheme}>
-              <option value="system">{labels.system}</option>
-              <option value="light">{labels.light}</option>
-              <option value="dark">{labels.dark}</option>
-            </select>
-          </nav>
+          <div className="header-tools">
+            <nav className="header-nav" aria-label={labels.primaryNavigation}>
+              <a href="#projects">{labels.projectsNav}</a>
+              <a href="#contact">{labels.contactNav}</a>
+            </nav>
+            <div className="preferences" role="group" aria-label={labels.preferences}>
+              <span className="select-control">
+                <select className="language-control" aria-label={labels.languageLabel} value={language} onChange={changeLanguage}>
+                  <option value="en" lang="en">English</option>
+                  <option value="ar" lang="ar">العربية</option>
+                </select>
+              </span>
+              <span className="select-control">
+                <select className="theme-control" aria-label={labels.appearance} value={theme} onChange={changeTheme}>
+                  <option value="system">{labels.system}</option>
+                  <option value="light">{labels.light}</option>
+                  <option value="dark">{labels.dark}</option>
+                </select>
+              </span>
+            </div>
+          </div>
         </div>
       </header>
       <main>
@@ -229,7 +256,9 @@ function App() {
           <div className="container hero-content">
             <h1 id="hero-title">{labels.heroTitle[0]}<br />{labels.heroTitle[1]}</h1>
             <p>{labels.heroIntro}</p>
-            <a className="hero-link" href="#projects">{labels.heroAction}<span aria-hidden="true">↓</span></a>
+            <a className="action action--primary hero-link" href="#projects">
+              <span>{labels.heroAction}</span><Icon name="down" />
+            </a>
           </div>
         </section>
         <section className="container projects" id="projects" aria-labelledby="projects-title" tabIndex="-1">
@@ -240,9 +269,23 @@ function App() {
           {projects.map(project => <Project key={project.id} project={project} language={language} labels={labels} />)}
         </section>
       </main>
-      <footer className="container site-footer">
-        <span>{labels.brand}</span>
-        <a href="#top">{labels.backToTop}<span aria-hidden="true">↑</span></a>
+      <footer className="site-footer" id="contact">
+        <div className="container">
+          <div className="profiles">
+            <h2>{labels.profilesHeading}</h2>
+            <div className="profile-links">
+              {profiles.map(profile => (
+                <a className="action action--secondary" key={profile.name} href={profile.url} rel="noreferrer">
+                  <span lang="en">{profile.name}</span><Icon name="external" />
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="footer-bottom">
+            <span>{labels.brand}</span>
+            <a className="action action--quiet" href="#top">{labels.backToTop}<Icon name="up" /></a>
+          </div>
+        </div>
       </footer>
     </>
   );

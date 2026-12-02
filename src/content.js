@@ -3,6 +3,8 @@ export const copy = {
     skip: 'Skip to projects',
     brand: 'Portfolio',
     projectsNav: 'Projects',
+    contactNav: 'Contact',
+    primaryNavigation: 'Main navigation',
     preferences: 'Preferences',
     languageLabel: 'Language',
     appearance: 'Appearance',
@@ -25,6 +27,7 @@ export const copy = {
     localTime: 'Your local time',
     timezone: 'Time zone',
     touchlineCaption: 'See how Touchline displays football fixtures in your time zone.',
+    profilesHeading: 'Find me online',
     backToTop: 'Back to top',
     copyLink: 'Copy project link',
     copied: 'Link copied',
@@ -36,6 +39,8 @@ export const copy = {
     skip: 'انتقل إلى المشاريع',
     brand: 'معرض الأعمال',
     projectsNav: 'المشاريع',
+    contactNav: 'تواصل',
+    primaryNavigation: 'التنقّل الرئيسي',
     preferences: 'التفضيلات',
     languageLabel: 'اللغة',
     appearance: 'المظهر',
@@ -58,6 +63,7 @@ export const copy = {
     localTime: 'توقيتك المحلي',
     timezone: 'المنطقة الزمنية',
     touchlineCaption: 'شاهد كيف يعرض Touchline مواعيد مباريات كرة القدم بتوقيتك المحلي.',
+    profilesHeading: 'حساباتي على الإنترنت',
     backToTop: 'العودة للأعلى',
     copyLink: 'انسخ رابط المشروع',
     copied: 'تم نسخ الرابط',
@@ -66,6 +72,11 @@ export const copy = {
     description: 'استكشف Sideout للعثور على مباريات كرة الطائرة، وTouchline لمتابعة مواعيد مباريات كرة القدم بتوقيتك المحلي.',
   },
 };
+
+export const profiles = [
+  { name: 'GitHub', url: 'https://github.com/abdelkabirelmajdoub' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/abdelkabir-el-majdoub-2579431b7/' },
+];
 
 export const projects = [
   {
