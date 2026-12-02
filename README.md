@@ -1,4 +1,4 @@
-# Elmajdoub — Frontend Portfolio
+# Interfaces in Play
 
 A responsive personal portfolio built with React, Tailwind CSS v4, and Vite. An editorial layout, a custom SVG hero illustration, and restrained motion keep the focus on the person and their work.
 
@@ -22,7 +22,7 @@ Deploy the generated `dist` folder to a static host. This is a single page with 
 
 ## Make it yours
 
-Edit `src/profile.js` to update your name, about text, email, GitHub, LinkedIn, location, and projects. Empty social links stay hidden; the contact area shows a clear pending message until an email is provided. Replace planned project rows only when you have actual work to show. Update the title and description in `index.html` as needed.
+Edit `src/main.jsx` to update the project listings. Update the title and description in `index.html` as needed.
 
 ## Features
 
@@ -35,13 +35,11 @@ Edit `src/profile.js` to update your name, about text, email, GitHub, LinkedIn, 
 
 ## Project structure
 
-`src/main.jsx` contains the React components. `src/profile.js` is the editable content. `src/styles.css` combines Tailwind with custom responsive styles. `public/favicon.svg` is the local favicon.
+`src/main.jsx` contains the React components. `src/design.css` contains the responsive styles. `public/favicon.svg` is the local favicon.
 
 ## Before applying
 
-1. Add your real email and GitHub URL.
-2. Build the two planned projects, then add their real demo and repository links.
-3. Be ready to explain each component, state variable, event handler, and responsive layout.
-4. Add screenshots and project-specific README files to your repositories.
+1. Be ready to explain each component, state variable, event handler, and responsive layout.
+2. Add screenshots and project-specific README files to your repositories.
 
 This portfolio was built with AI assistance. Review and understand the code before presenting it in an interview.

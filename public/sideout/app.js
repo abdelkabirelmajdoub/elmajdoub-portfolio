@@ -1,12 +1,20 @@
 const matches = [
-  { id: 'martil-social', day: 'Sat', time: '17:00', name: 'Golden hour at Martil', place: 'Martil beach', type: 'beach', level: 'social', spots: 4, format: '4 vs 4' },
-  { id: 'tetouan-indoor', day: 'Sun', time: '11:00', name: 'Sunday rally club', place: 'Tetouan · indoor court', type: 'indoor', level: 'intermediate', spots: 2, format: '6 vs 6' },
-  { id: 'martil-doubles', day: 'Sun', time: '16:30', name: 'Two sides, endless rallies', place: 'Martil beach', type: 'beach', level: 'intermediate', spots: 1, format: '2 vs 2' }
+  { id: 'social', day: 'Sat', time: '17:00', name: 'Golden hour rally', place: 'Beach court', type: 'beach', level: 'social', spots: 4, format: '4 vs 4' },
+  { id: 'indoor', day: 'Sun', time: '11:00', name: 'Sunday rally club', place: 'Indoor court', type: 'indoor', level: 'intermediate', spots: 2, format: '6 vs 6' },
+  { id: 'doubles', day: 'Sun', time: '16:30', name: 'Two sides, endless rallies', place: 'Beach court', type: 'beach', level: 'intermediate', spots: 1, format: '2 vs 2' }
 ];
 const storageKey = 'sideout-reservations-v1';
 let reserved = new Set();
 let storageAvailable = true;
-try { const saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); if (Array.isArray(saved)) reserved = new Set(saved.filter(id => matches.some(match => match.id === id))); } catch { storageAvailable = false; }
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(saved)) {
+    const ids = saved.filter(id => typeof id === 'string').map(id => id.slice(id.lastIndexOf('-') + 1));
+    reserved = new Set(ids.filter(id => matches.some(match => match.id === id)));
+  }
+} catch {
+  storageAvailable = false;
+}
 let filter = 'all';
 const list = document.querySelector('#match-list');
 const level = document.querySelector('#level');

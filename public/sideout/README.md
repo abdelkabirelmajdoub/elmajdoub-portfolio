@@ -1,6 +1,6 @@
 # Sideout
 
-Volleyball match finder frontend by Abdelkabir El Majdoub.
+Volleyball match finder frontend demo.
 
 Live demo: https://sideout-silk-iota.vercel.app/
 
